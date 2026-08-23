@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>Study Outside Settings</title>
+<link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="sun-badge">☀︎</div>
+    <div>
+      <h1>Study Outside</h1>
+      <p class="subtitle">Keep your rhythm — without feeling stuck at your desk.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-title-row">
+        <h2>Timer</h2>
+      </div>
+      <div class="timer-row">
+        <span id="elapsed-display" class="elapsed">0m</span>
+        <div class="timer-buttons">
+          <button id="pause-btn" class="btn">Pause</button>
+          <button id="reset-btn" class="btn subtle">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <h2>Hourly Chimes</h2>
+        <label class="switch">
+          <input type="checkbox" id="chime-enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label for="chime-sound">Sound</label>
+        <div class="inline-group">
+          <select id="chime-sound">
+            <option value="church_bells">Church Bells (default)</option>
+            <option value="temple_bell">Temple Bell</option>
+            <option value="wind_chime">Wind Chime</option>
+            <option value="soft_ding">Soft Ding</option>
+            <option value="digital_beep">Digital Beep</option>
+          </select>
+          <button id="test-chime-btn" class="btn small">Test</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="chime-interval">Chime every</label>
+        <div class="inline-group">
+          <input type="number" id="chime-interval" min="1" max="480" step="1" />
+          <span class="unit">minutes</span>
+        </div>
+      </div>
+      <div class="preset-row">
+        <button class="preset" data-minutes="15">15m</button>
+        <button class="preset" data-minutes="30">30m</button>
+        <button class="preset" data-minutes="45">45m</button>
+        <button class="preset" data-minutes="60">60m</button>
+        <button class="preset" data-minutes="90">90m</button>
+        <button class="preset" data-minutes="120">2h</button>
+      </div>
+
+      <div class="field-row">
+        <label for="chime-volume">Chime volume</label>
+        <input type="range" id="chime-volume" min="0" max="1" step="0.01" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <h2>Ambient Sound</h2>
+        <label class="switch">
+          <input type="checkbox" id="ambient-enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="mode-toggle">
+        <button id="mode-auto" class="mode-btn">Auto (matches the weather)</button>
+        <button id="mode-manual" class="mode-btn">Manual</button>
+      </div>
+
+      <div id="auto-panel" class="sub-panel">
+        <p id="weather-status" class="weather-status">Checking the weather…</p>
+        <button id="refresh-weather-btn" class="btn small subtle">Refresh weather</button>
+        <p class="hint">Uses your OS location if you grant permission, otherwise falls back to an approximate location from your IP address. No account or API key needed.</p>
+      </div>
+
+      <div id="manual-panel" class="sub-panel" style="display:none">
+        <div class="field-row">
+          <label for="manual-soundscape">Soundscape</label>
+          <div class="inline-group">
+            <select id="manual-soundscape">
+              <option value="stream">Gurgling Stream + Birds</option>
+              <option value="crickets">Night Crickets</option>
+              <option value="wind_leaves">Wind Through Leaves</option>
+              <option value="soft_wind">Soft Breeze</option>
+              <option value="fog_drone">Misty Fog Hush</option>
+              <option value="light_rain">Light Drizzle</option>
+              <option value="rain">Steady Rain</option>
+              <option value="snow_hush">Snowy Hush</option>
+              <option value="thunder">Distant Thunderstorm</option>
+            </select>
+            <button id="test-soundscape-btn" class="btn small">Test</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="ambient-volume">Ambient volume</label>
+        <input type="range" id="ambient-volume" min="0" max="1" step="0.01" />
+      </div>
+      <p class="hint">This is the same volume the little speaker icon on your screen mutes — independent from chimes and your system sound.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <h2>Motivational Messages</h2>
+        <label class="switch">
+          <input type="checkbox" id="messages-enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label for="message-interval">Show a message every</label>
+        <div class="inline-group">
+          <input type="number" id="message-interval" min="1" max="480" step="1" />
+          <span class="unit">minutes</span>
+        </div>
+      </div>
+
+      <div class="field-row column">
+        <label>Your messages</label>
+        <ul id="message-list" class="message-list"></ul>
+        <p id="default-messages-hint" class="hint">You haven't added any yet — a default set of encouraging nudges is being used.</p>
+        <div class="inline-group full">
+          <input type="text" id="new-message-input" placeholder="e.g. Time to stretch and refill your water!" />
+          <button id="add-message-btn" class="btn small">Add</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <h2>General</h2>
+      </div>
+
+      <div class="field-row">
+        <label for="widget-position">Speaker widget position</label>
+        <select id="widget-position">
+          <option value="bottom-right">Bottom right (default)</option>
+          <option value="bottom-left">Bottom left</option>
+          <option value="top-right">Top right</option>
+          <option value="top-left">Top left</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="launch-at-login">Launch at login</label>
+        <label class="switch">
+          <input type="checkbox" id="launch-at-login" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button id="quit-btn" class="btn danger">Quit Study Outside</button>
+    </section>
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>

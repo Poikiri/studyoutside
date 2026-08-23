@@ -1,0 +1,15 @@
+{
+  "name": "studyoutside",
+  "version": "1.0.0",
+  "description": "A background study companion: hourly chimes, weather-matched ambient sound, and motivational nudges.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^43.4.1"
+  }
+}

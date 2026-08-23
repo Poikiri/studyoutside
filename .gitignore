@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Electron build output
+dist/
+out/
+release/
+build/
+
+# Local settings persisted at runtime (not part of the app source)
+*.log
+npm-debug.log*
+
+# OS cruft
+.DS_Store
+
+# Env files
+.env
+.env.local
+
+# Editor/tool-local config
+.vscode/
+.idea/
+.claude/
